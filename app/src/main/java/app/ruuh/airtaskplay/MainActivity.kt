@@ -41,15 +41,16 @@ import java.net.NetworkInterface
 
 /** Three full-screen pages: Player (the web player), Profiles and AirPlay. Dark, flat glass, neon lime. */
 class MainActivity : Activity() {
-    private val BG = 0xFF0B0D0A.toInt()
-    private val CARD = 0xFF141813.toInt()
-    private val LINE = 0xFF262C23.toInt()
-    private val LIME = 0xFFB6F000.toInt()
-    private val AMBER = 0xFFFFC83D.toInt()
-    private val RED = 0xFFFF5468.toInt()
-    private val TXT = 0xFFF2F5EE.toInt()
-    private val MUT = 0xFF8A9382.toInt()
-    private val PAL = intArrayOf(0xFFB6F000.toInt(), 0xFF3DDC97.toInt(), 0xFFFFC83D.toInt(), 0xFF4DA3FF.toInt(), 0xFFFF6B8A.toInt(), 0xFFB388FF.toInt())
+    private val BG = 0xFF100A0A.toInt()
+    private val CARD = 0xFF181111.toInt()
+    private val LINE = 0xFF2C2121.toInt()
+    private val ACC = 0xFFF68A28.toInt()
+    private val GREEN = 0xFF86D12A.toInt()
+    private val YELLOW = 0xFFFFB82E.toInt()
+    private val RED = 0xFFE5303A.toInt()
+    private val TXT = 0xFFF5F1EE.toInt()
+    private val MUT = 0xFFA19491.toInt()
+    private val PAL = intArrayOf(0xFFF68A28.toInt(), 0xFF86D12A.toInt(), 0xFFFFB82E.toInt(), 0xFFE5303A.toInt(), 0xFF4DA3FF.toInt(), 0xFFB388FF.toInt())
     private val DARK = android.R.style.Theme_Material_Dialog_Alert
     private val h = Handler(Looper.getMainLooper())
 
@@ -78,7 +79,7 @@ class MainActivity : Activity() {
     private fun tv(t: String, sp: Float, c: Int, bold: Boolean = false) = TextView(this).apply {
         text = t; textSize = sp; setTextColor(c); if (bold) typeface = Typeface.DEFAULT_BOLD
     }
-    private fun btn(t: String, filled: Boolean, color: Int = LIME, click: () -> Unit) = tv(t, 14f, if (filled) BG else color, true).apply {
+    private fun btn(t: String, filled: Boolean, color: Int = ACC, click: () -> Unit) = tv(t, 14f, if (filled) BG else color, true).apply {
         gravity = Gravity.CENTER; setPadding(dp(18), dp(11), dp(18), dp(11))
         background = if (filled) box(color, 0, 20) else box(0x00000000, (color and 0x00FFFFFF) or 0x66000000, 20)
         setOnClickListener { click() }
@@ -94,8 +95,8 @@ class MainActivity : Activity() {
     }
     private fun sw(label: String, sub: String, sw: Switch): LinearLayout {
         val states = arrayOf(intArrayOf(android.R.attr.state_checked), intArrayOf())
-        sw.thumbTintList = ColorStateList(states, intArrayOf(LIME, MUT))
-        sw.trackTintList = ColorStateList(states, intArrayOf(0x66B6F000, 0x33FFFFFF))
+        sw.thumbTintList = ColorStateList(states, intArrayOf(GREEN, MUT))
+        sw.trackTintList = ColorStateList(states, intArrayOf(0x6686D12A, 0x33FFFFFF))
         val col = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; addView(tv(label, 16f, TXT, true)); addView(tv(sub, 12f, MUT)) }
         return LinearLayout(this).apply {
             gravity = Gravity.CENTER_VERTICAL
@@ -131,7 +132,7 @@ class MainActivity : Activity() {
         root.addView(LinearLayout(this).apply {
             gravity = Gravity.CENTER_VERTICAL; setPadding(dp(16), dp(12), dp(12), dp(6))
             addView(logo, LinearLayout.LayoutParams(dp(30), dp(30)))
-            addView(tv("AirTaskPlay", 19f, LIME, true).apply { setPadding(dp(10), 0, 0, 0) }, LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f))
+            addView(tv("AirTaskPlay", 19f, RED, true).apply { setPadding(dp(10), 0, 0, 0) }, LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f))
             addView(addr)
             addView(info, LinearLayout.LayoutParams(dp(34), dp(34)).apply { leftMargin = dp(8) })
         })
@@ -222,7 +223,7 @@ class MainActivity : Activity() {
                 if (!airInit) initAir()
                 PlayerService.instance?.let { s ->
                     val t = s.airStatus(); airStatus.text = t
-                    val c = when { t.startsWith("Could not") -> RED; t.startsWith("Ready") || t.startsWith("A device") -> LIME; t == "Off" -> MUT; else -> AMBER }
+                    val c = when { t.startsWith("Could not") -> RED; t.startsWith("Ready") || t.startsWith("A device") -> GREEN; t == "Off" -> MUT; else -> YELLOW }
                     (airDot.background as GradientDrawable).setColor(c)
                 }
             }
@@ -235,7 +236,7 @@ class MainActivity : Activity() {
         pages.forEachIndexed { k, v -> v.visibility = if (k == i) View.VISIBLE else View.GONE }
         tabs.forEachIndexed { k, t ->
             t.setTextColor(if (k == i) BG else MUT)
-            t.background = if (k == i) box(LIME, 0, 18) else box(0x00000000, 0, 18)
+            t.background = if (k == i) box(ACC, 0, 18) else box(0x00000000, 0, 18)
         }
         if (i == 1) refreshProfiles(true)
         if (i == 2) initAir()

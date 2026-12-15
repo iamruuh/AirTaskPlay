@@ -1,6 +1,6 @@
 <p align="center"><img src="docs/banner.png" width="260" alt="AirTaskPlay"></p>
 
-<p align="center"><b>An offline music player for Android with AirPlay, a built-in web remote and Tasker control.</b></p>
+<p align="center"><b>A local remote player with AirPlay and Tasker controls.</b><br>Offline music on your Android phone, controlled from any device on your Wi-Fi.</p>
 
 <p align="center">Made with help of ♥ Claude by Ruuh</p>
 
